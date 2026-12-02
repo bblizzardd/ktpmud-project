@@ -11,7 +11,7 @@
   1. Quản lý đa hồ sơ người bệnh, phân quyền 3 vai trò (JWT + refresh token luân phiên) và ghép/thu hồi thiết bị bằng mã 6 số dùng một lần (hiệu lực 5 phút).
   2. Nhập đơn thuốc từ danh mục biệt dược (`drugs.json`), tự động phát hiện cảnh báo trùng hoạt chất, sinh lịch cữ thuốc theo giờ tự chọn trong từng buổi và hỗ trợ tiếp tục đơn sau tái khám.
   3. Nhắc uống thuốc và xác nhận đúng giờ (±60 phút quanh giờ hẹn), hỗ trợ xác nhận hộ, sửa giờ có lưu chuỗi lịch sử đính chính bất biến (append-only), lưu tạm ngoại tuyến và đồng bộ lại khi có mạng.
-  4. Cảnh báo bỏ lỡ thời gian thực qua WebSocket (`/ws/alerts`), ghi nhận chỉ số xét nghiệm, quản lý lịch tái khám và xuất báo cáo PDF tổng hợp kỳ 30, 60 hoặc 90 ngày.
+  4. Cảnh báo bỏ lỡ thời gian thực qua WebSocket (`/ws/alerts`), ghi nhận chỉ số xét nghiệm, quản lý lịch tái khám và xuất báo cáo PDF tổng hợp kỳ 7, 30 hoặc 90 ngày.
   5. Nhật ký thao tác bất biến (Audit Trail) ghi nhận mọi hành động và hỗ trợ lọc, tra cứu chi tiết.
 - **Demo trực tuyến:** https://antam-test.onrender.com/ *(triển khai trên Render gói Free — lần mở đầu sau khi server ngủ có thể chờ khoảng 30–60 giây để khởi động lại; video demo 3–5 phút sẽ bổ sung ở Tuần 14).*
 - **Repo phát triển của nhóm:** https://github.com/bblizzardd/KTPMUD
@@ -20,8 +20,8 @@
 
 | Trạng thái | Nội dung |
 |---|---|
-| ✅ Đã làm | Đăng ký/đăng nhập & phân quyền 3 vai trò (Người chăm sóc, Bệnh nhân, Người được ủy quyền); quản lý hồ sơ bệnh nhân; ghép/thu hồi thiết bị bằng mã 6 số; nhập/lưu nháp/xác nhận/thay thế/xóa/gia hạn đơn thuốc; tìm kiếm danh mục thuốc & cảnh báo trùng hoạt chất; sinh lịch cữ thuốc ±60 phút; xác nhận uống thuốc (trực tuyến & lưu hàng đợi ngoại tuyến), xác nhận hộ, sửa giờ có lịch sử đính chính; cảnh báo thời gian thực qua WebSocket; chỉ số xét nghiệm & lịch tái khám; dựng báo cáo PDF tiếng Việt; nhật ký thao tác bất biến; bộ mô phỏng thời gian kiểm thử cục bộ; 91 kiểm thử tự động (58 backend + 33 frontend) đạt 95,07% line coverage backend và 86,94% line coverage nghiệp vụ frontend; GitHub Actions CI; báo cáo kiểm thử `report/Test_Report_v1.md` & kiểm thử chạy sạch theo README. |
-| 🚧 Đang làm | Rà soát bảo mật & đo hiệu năng điểm nghẽn (Tuần 13), bổ sung ảnh chụp màn hình giao diện minh họa cho các kịch bản sử dụng. |
+| ✅ Đã làm | Đăng ký/đăng nhập & phân quyền 3 vai trò (Người chăm sóc, Bệnh nhân, Người được ủy quyền); quản lý hồ sơ bệnh nhân; ghép/thu hồi thiết bị bằng mã 6 số; nhập/lưu nháp/xác nhận/thay thế/xóa/gia hạn đơn thuốc; tìm kiếm danh mục thuốc & cảnh báo trùng hoạt chất; sinh lịch cữ thuốc ±60 phút; xác nhận uống thuốc (trực tuyến & lưu hàng đợi ngoại tuyến), xác nhận hộ, sửa giờ có lịch sử đính chính; cảnh báo thời gian thực qua WebSocket; chỉ số xét nghiệm & lịch tái khám; dựng báo cáo PDF tiếng Việt (7/30/90 ngày); nhật ký thao tác bất biến; bộ mô phỏng thời gian kiểm thử cục bộ; 91 kiểm thử tự động (58 backend + 33 frontend) đạt 95,07% line coverage backend và 86,94% line coverage nghiệp vụ frontend; GitHub Actions CI; báo cáo kiểm thử `report/Test_Report_v1.md` & kiểm thử chạy sạch theo README; rà soát bảo mật (vá CVE `ws` còn 0 lỗ hổng, thêm `X-Frame-Options: SAMEORIGIN`), tối ưu truy vấn SQLite giảm ~91% thời gian quét bộ lập lịch và xuất báo cáo `report/BaoCao_BaoMat_HieuNang_T13.md`. |
+| 🚧 Đang làm | Bổ sung ảnh chụp màn hình giao diện minh họa vào README nộp bài và chuẩn bị review chéo (Tuần 14). |
 | ⬜ Chưa làm | Review chéo mã nguồn của 1 nhóm khác và xử lý góp ý, quay video demo 3–5 phút (Tuần 14), đóng gói bản cuối `v1.0` cùng slide bảo vệ (Tuần 15). |
 | 🚫 Ngoài phạm vi | Tích hợp trực tiếp hệ thống HIS/EMR bệnh viện thật; thông báo đẩy native Android/iOS (FCM/APNs); kê đơn hoặc tư vấn y khoa tự động bằng AI; lưu trữ dữ liệu bệnh nhân thật. |
 
@@ -49,7 +49,7 @@ flowchart LR
   - `src/scripts/` — Script điều phối chạy đồng bộ (`src/scripts/run.mjs`).
   - `src/docs/` — Tài liệu SRS, đặc tả OpenAPI (`src/docs/api/openapi.yaml`), sơ đồ C4/UML và hướng dẫn sử dụng chi tiết (`src/docs/HUONG_DAN_SU_DUNG.md`).
   - `src/.github/workflows/ci.yml` — Pipeline GitHub Actions chạy kiểm thử và build tự động.
-  - `report/` & `slides/` — Báo cáo và slide thuyết trình qua các tuần (`report/BaoCao_Tuan6.docx`, `report/Test_Report_v1.md`, `slides/`).
+  - `report/` & `slides/` — Báo cáo và slide thuyết trình qua các tuần (`report/BaoCao_Tuan6.docx`, `report/Test_Report_v1.md`, `report/BaoCao_BaoMat_HieuNang_T13.md`, `slides/`).
 
 ## 4. Cài đặt & cách sử dụng
 
@@ -94,7 +94,7 @@ Khi chạy cục bộ (`NODE_ENV` khác `production`), hệ thống tự tạo s
 2. *Kịch bản 2 — Bỏ lỡ cữ thuốc, cảnh báo thời gian thực & xác nhận hộ / sửa giờ:* Tại màn hình Người chăm sóc, bấm **Skip quá giờ** trên bảng mô phỏng để tua qua hạn +60 phút của cữ chưa uống → chuông cảnh báo WebSocket phát trên giao diện Người chăm sóc và thiết bị người được ủy quyền → mở **Lịch cữ thuốc**, bấm **Xác nhận hộ** hoặc **Sửa giờ → Lưu** → kiểm tra bản ghi được lưu trong **Lịch sử sửa giờ** và **Nhật ký thao tác**.
 3. *Kịch bản 3 — Thêm đơn thuốc & phát hiện trùng hoạt chất:* Vào **Đơn thuốc → Thêm đơn thuốc**, chọn 2 biệt dược chứa cùng hoạt chất (ví dụ `Panfor SR 500mg` và `DH-Metglu 850` từ danh sách gợi ý), nhập ngày kê, ngày bắt đầu, ngày tái khám và giờ uống → bấm **Lưu nháp và xem lại** → hệ thống hiển thị cảnh báo trùng hoạt chất metformin → **Xác nhận đơn** để thay thế đơn cũ và hủy các cữ tương lai chưa diễn ra của đơn cũ.
 4. *Kịch bản 4 — Tiếp tục đơn sau tái khám & ghi chỉ số xét nghiệm:* Mở chi tiết đơn hiện hành, chọn **Tiếp tục đơn sau tái khám** và nhập ngày hẹn mới để nối tiếp lịch cữ thuốc; vào **Chỉ số & tái khám** để ghi nhận kết quả xét nghiệm và theo dõi nhắc lịch tái khám.
-5. *Kịch bản 5 — Tạo báo cáo PDF & tra cứu Nhật ký thao tác:* Vào **Báo cáo**, chọn kỳ 30/60/90 ngày → bấm **Tạo báo cáo** → chọn **Xem** hoặc **Tải PDF**; vào **Nhật ký thao tác** lọc theo người thực hiện hoặc loại thao tác để kiểm tra toàn bộ lịch sử bất biến.
+5. *Kịch bản 5 — Tạo báo cáo PDF & tra cứu Nhật ký thao tác:* Vào **Báo cáo**, chọn kỳ 7/30/90 ngày → bấm **Tạo báo cáo** → chọn **Xem** hoặc **Tải PDF**; vào **Nhật ký thao tác** lọc theo người thực hiện hoặc loại thao tác để kiểm tra toàn bộ lịch sử bất biến.
 
 ## 5. Hướng phát triển Tuần 11–15
 
@@ -102,7 +102,7 @@ Khi chạy cục bộ (`NODE_ENV` khác `production`), hệ thống tự tạo s
 |:---:|---|---|---|---|:---:|
 | 11 | Chốt MVP & nền tảng chất lượng | Đóng băng phạm vi MVP; sửa lỗi chặn luồng chính; hoàn thiện `README.md` 6 mục; thiết lập GitHub Actions CI/test cơ bản (Ch.7); lập backlog Tuần 12–15 trên Issue/Project board | `202413994`, `202414357`, `202414408` | MVP chạy theo README; CI xanh; backlog T12–15 có người phụ trách | ✅ |
 | 12 | Kiểm thử & tích hợp | Hoàn thiện unit/integration test cho luồng chính (58 backend + 33 frontend); kiểm thử E2E; chạy thử README trên máy sạch; hoàn thiện Audit Trail/logging (Ch.11); xuất [Test_Report_v1.md](report/Test_Report_v1.md) | `202413994`, `202414357`, `202414408` | `npm test` chạy 1 lệnh pass 100% (95,07% BE / 86,94% FE coverage); có `report/Test_Report_v1.md`; luồng chính không lỗi nghiêm trọng | ✅ |
-| 13 | Bảo mật & hiệu năng | Rà soát bảo mật (phân quyền RBAC, validate input, rate limit, không lộ secret); đo hiệu năng tìm thuốc, tải lịch và dựng PDF; hoàn thiện báo cáo bảo mật & hiệu năng (CS-5 không dùng mô hình AI) | `202413994`, `202414408` | Không còn lỗi bảo mật mức cao; có số liệu đo hiệu năng trong `report/` | 🚧 |
+| 13 | Bảo mật, hiệu năng & đánh giá AI | Rà soát bảo mật (RBAC, input validation, rate limit, vá CVE `ws`, không lộ secret); tối ưu điểm nghẽn SQLite (`tickMedication` 3,53ms → 0,31ms); đánh giá AI & rủi ro (Ch.9–10); xuất [BaoCao_BaoMat_HieuNang_T13.md](report/BaoCao_BaoMat_HieuNang_T13.md) | `202413994`, `202414408` | 0 lỗ hổng `npm audit`; có số liệu hiệu năng & đánh giá AI trong `report/BaoCao_BaoMat_HieuNang_T13.md` | ✅ |
 | 14 | Review chéo & hoàn thiện | Peer review mã nguồn 1 nhóm khác (comment trên PR/Issue); sửa theo góp ý; đóng băng code (code freeze); quay video demo 3–5 phút và bổ sung ảnh chụp giao diện | `202414357`, `202414408`, `202413994` | Đã review chéo & xử lý góp ý; có video demo 3–5 phút; code freeze | ⬜ |
 | 15 | Nghiệm thu & bảo vệ | Nộp bản cuối (tag `v1.0`); hoàn thiện báo cáo kỹ thuật, slide bảo vệ và bảng Đã làm/Chưa làm; tổng duyệt demo | `202413994`, `202414357`, `202414408` | Bản `v1.0` + README cuối + video + slide; sẵn sàng bảo vệ | ⬜ |
 
