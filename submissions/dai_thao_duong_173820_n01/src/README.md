@@ -13,7 +13,9 @@
   3. Nhắc uống thuốc và xác nhận đúng giờ (±60 phút quanh giờ hẹn), hỗ trợ xác nhận hộ, sửa giờ có lưu chuỗi lịch sử đính chính bất biến (append-only), lưu tạm ngoại tuyến và đồng bộ lại khi có mạng.
   4. Cảnh báo bỏ lỡ thời gian thực qua WebSocket (`/ws/alerts`), ghi nhận chỉ số xét nghiệm, quản lý lịch tái khám và xuất báo cáo PDF tổng hợp kỳ 7, 30 hoặc 90 ngày.
   5. Nhật ký thao tác bất biến (Audit Trail) ghi nhận mọi hành động và hỗ trợ lọc, tra cứu chi tiết.
-- **Demo trực tuyến:** https://antam-test.onrender.com/ *(triển khai trên Render gói Free — lần mở đầu sau khi server ngủ có thể chờ khoảng 30–60 giây để khởi động lại; video demo 3–5 phút đang hoàn thiện ở Tuần 14).*
+- **Demo trực tuyến:** https://antam-test.onrender.com/ *(triển khai trên Render gói Free — lần mở đầu sau khi server ngủ có thể chờ khoảng 30–60 giây để khởi động lại).*
+- **Video demo (3–5 phút):** https://drive.google.com/file/d/1Y4semb01UsVnJ-gFVZvJf52Q9cEjS8LV/view?usp=sharing
+- **Báo cáo cuối kỳ & Slide bảo vệ (bản ẩn danh):** [../report/N01-Report.docx](../report/N01-Report.docx) · [../slides/N01-Slide.pptx](../slides/N01-Slide.pptx)
 
 ### Ảnh chụp giao diện minh họa
 
@@ -33,10 +35,9 @@
 
 | Trạng thái | Nội dung |
 |---|---|
-| ✅ Đã làm | Đăng ký/đăng nhập & phân quyền 3 vai trò (Người chăm sóc, Bệnh nhân, Người được ủy quyền); quản lý hồ sơ bệnh nhân; ghép/thu hồi thiết bị bằng mã 6 số; nhập/lưu nháp/xác nhận/thay thế/xóa/gia hạn đơn thuốc với hỗ trợ chọn đơn vị (`viên`, `UI`, `gói`, `ống`, `ml`) và tìm kiếm danh mục `drugs.json` kèm cảnh báo trùng hoạt chất; sinh lịch cữ thuốc ±60 phút; xác nhận uống thuốc (trực tuyến & lưu hàng đợi ngoại tuyến), xác nhận hộ, sửa giờ có lịch sử đính chính; cảnh báo thời gian thực qua WebSocket; chỉ số xét nghiệm & lịch tái khám; dựng báo cáo PDF tiếng Việt (7/30/90 ngày, cập nhật khoảng tham chiếu HbA1c `4,0 – 6,2 %`); nhật ký thao tác bất biến; bộ mô phỏng thời gian kiểm thử; đóng gói ứng dụng Android (`Capacitor 7`) kết nối bản triển khai trực tuyến; **96 kiểm thử tự động** (`60 backend + 36 frontend`) đạt 100% pass & GitHub Actions CI; rà soát bảo mật & tối ưu SQLite (`docs/BaoCao_BaoMat_HieuNang_T13.md`); kiểm thử E2E toàn diện 9 kịch bản (`TC1`–`TC9`) trên `https://antam-test.onrender.com/`; hoàn thiện bộ Hướng dẫn sử dụng người dùng cuối (`docs/HDSD An Tâm V1.0.pdf`, `docs/Huong_Dan_Su_Dung_An_Tam_v1.0.docx`) và 12 ảnh chụp giao diện minh họa. |
-| 🚧 Đang làm | Review chéo mã nguồn của 1 nhóm khác (xử lý góp ý nếu có) và quay video demo 3–5 phút (Tuần 14). |
-| ⬜ Chưa làm | Đóng gói bản cuối (tag `v1.0`), hoàn thiện slide bảo vệ và tổng duyệt demo (Tuần 15). |
-| 🚫 Ngoài phạm vi | Tích hợp trực tiếp hệ thống HIS/EMR bệnh viện thật; thông báo đẩy native Android/iOS (FCM/APNs); kê đơn hoặc tư vấn y khoa tự động bằng AI; lưu trữ dữ liệu bệnh nhân thật. |
+| ✅ Đã làm | Đăng ký/đăng nhập & phân quyền 3 vai trò (Người chăm sóc, Bệnh nhân, Người được ủy quyền); quản lý hồ sơ bệnh nhân; ghép/thu hồi thiết bị bằng mã 6 số; nhập/lưu nháp/xác nhận/thay thế/xóa/gia hạn đơn thuốc với hỗ trợ chọn đơn vị (`viên`, `UI`, `gói`, `ống`, `ml`) và tìm kiếm danh mục `drugs.json` (19.828 biệt dược) kèm cảnh báo trùng hoạt chất tất định; sinh lịch cữ thuốc ±60 phút; xác nhận uống thuốc (trực tuyến & lưu hàng đợi ngoại tuyến 72 giờ), xác nhận hộ, sửa giờ có lịch sử đính chính bất biến (append-only); cảnh báo thời gian thực qua WebSocket (`/ws/alerts`); chỉ số xét nghiệm & lịch tái khám; dựng báo cáo PDF tiếng Việt (7/30/90 ngày, khoảng tham chiếu HbA1c `4,0 – 6,2 %`); nhật ký thao tác bất biến; bộ mô phỏng thời gian kiểm thử; đóng gói ứng dụng Android (`Capacitor 7`) kết nối bản triển khai trực tuyến; **96/96 kiểm thử tự động** (`60 backend + 36 frontend`) & GitHub Actions CI; rà soát bảo mật (`0` CVE) & tối ưu SQLite ([BaoCao_BaoMat_HieuNang_T13.md](../report/BaoCao_BaoMat_HieuNang_T13.md)); kiểm thử E2E 9 kịch bản (`TC1`–`TC9`, `399/400` 2xx) trên `https://antam-test.onrender.com/`; Hướng dẫn sử dụng người dùng cuối ([HDSD An Tâm V1.0.pdf](../report/HDSD%20An%20T%C3%A2m%20V1.0.pdf)) & 12 ảnh chụp giao diện; khảo sát dùng thử MVP (`n = 6`, điểm `9,33/10`, [Survey_MVP_Results.md](../report/Survey_MVP_Results.md)); review chéo Nhóm N05 ([ReviewCheo_N05.md](../report/ReviewCheo_N05.md)); video demo 3–5 phút; khai báo AI ([AI_USAGE.md](../AI_USAGE.md)), bảng đóng góp ([CONTRIBUTIONS.md](../CONTRIBUTIONS.md)), báo cáo cuối kỳ ([N01-Report.docx](../report/N01-Report.docx)) & slide bảo vệ ([N01-Slide.pptx](../slides/N01-Slide.pptx)). |
+| ⬜ Chưa làm *(lộ trình sau `v1.0`)* | Thông báo đẩy nền Native Android Local Notifications / FCM qua kênh Alarm ưu tiên cao (P1); tối ưu thêm cỡ chữ mặc định ≥ 24px & tương phản WCAG AAA trên điện thoại nhỏ (P1); triển khai module quét ảnh đơn thuốc 2-Tier Hybrid OCR đổ vào Đơn nháp có kiểm duyệt (P2 — mới hoàn thiện thiết kế sơ khảo, hoãn ngoài bản đóng băng `v1.0`); hỗ trợ đa người chăm sóc chính `co-caregiver` (P3). |
+| 🚫 Ngoài phạm vi | Tích hợp trực tiếp hệ thống HIS/EMR bệnh viện thật; kê đơn hoặc tư vấn y khoa tự động bằng AI/LLM trong luồng lâm sàng; kết nối cảm biến đường huyết liên tục (CGM); lưu trữ dữ liệu bệnh nhân thật (PII/PHI). |
 
 ## 3. Kiến trúc & công nghệ
 
@@ -60,7 +61,7 @@ flowchart LR
   - `frontend/` — Giao diện Web App, ứng dụng Android (Capacitor) & điện thoại mô phỏng (`frontend/src/`), cùng 36 kiểm thử frontend (`frontend/tests/`).
   - `shared/` — Quy tắc khung giờ uống thuốc dùng chung giữa frontend và backend (`shared/doseTimes.js`).
   - `scripts/` — Script điều phối chạy đồng bộ (`scripts/run.mjs`).
-  - `docs/` — Tài liệu SRS, đặc tả OpenAPI (`docs/api/openapi.yaml`), sơ đồ C4/UML, báo cáo kiểm thử (`docs/Test_Report_v1.md`), báo cáo bảo mật T13 (`docs/BaoCao_BaoMat_HieuNang_T13.md`) và hướng dẫn sử dụng (`docs/HDSD An Tâm V1.0.pdf`, `docs/HUONG_DAN_SU_DUNG.md`).
+  - `docs/` & `../report/` — Tài liệu SRS (`docs/SRS_v1.0.md`), RTM (`docs/RTM.md`), đặc tả OpenAPI (`docs/api/openapi.yaml`), ERD & Data Dictionary (`docs/ERD_and_Data_Dictionary.md`), quyết định kiến trúc (`docs/DECISIONS.md`), sơ đồ C4/UML, báo cáo kiểm thử (`../report/Test_Report_v1.md`), báo cáo bảo mật T13 (`../report/BaoCao_BaoMat_HieuNang_T13.md`), khai báo AI (`../AI_USAGE.md`), phân công đóng góp (`../CONTRIBUTIONS.md`), khảo sát MVP (`../report/Survey_MVP_Results.md`), hướng dẫn sử dụng (`../report/HDSD An Tâm V1.0.pdf`, `docs/HUONG_DAN_SU_DUNG.md`), báo cáo cuối kỳ (`../report/N01-Report.docx`) và slide bảo vệ (`../slides/N01-Slide.pptx`).
   - `.github/workflows/ci.yml` — Pipeline GitHub Actions chạy kiểm thử và build tự động.
 
 ## 4. Cài đặt & cách sử dụng
@@ -107,26 +108,26 @@ Khi chạy cục bộ (`NODE_ENV` khác `production`), hệ thống tự tạo s
 
 ## 5. Hướng phát triển Tuần 11–15
 
-| Tuần | Mục tiêu | Đầu việc chính | Phụ trách (MSSV) | Tiêu chí hoàn thành | Trạng thái |
+| Tuần | Mục tiêu | Đầu việc chính | Phụ trách | Tiêu chí hoàn thành | Trạng thái |
 |:---:|---|---|---|---|:---:|
-| 11 | Chốt MVP & nền tảng chất lượng | Đóng băng phạm vi MVP; sửa lỗi chặn luồng chính; hoàn thiện `README.md` 6 mục; thiết lập GitHub Actions CI/test cơ bản (Ch.7); lập backlog Tuần 12–15 trên Issue/Project board | `202413994`, `202414357`, `202414408` | MVP chạy theo README; CI xanh; backlog T12–15 có người phụ trách | ✅ |
-| 12 | Kiểm thử & tích hợp | Hoàn thiện unit/integration test cho luồng chính (58 backend + 33 frontend); kiểm thử E2E; chạy thử README trên máy sạch; hoàn thiện Audit Trail/logging (Ch.11); xuất [Test_Report_v1.md](docs/Test_Report_v1.md) | `202413994`, `202414357`, `202414408` | `npm test` chạy 1 lệnh pass 100% (95,07% BE / 86,94% FE coverage); có `docs/Test_Report_v1.md`; luồng chính không lỗi nghiêm trọng | ✅ |
-| 13 | Bảo mật, hiệu năng & đánh giá AI | Rà soát bảo mật (RBAC, input validation, rate limit, vá CVE `ws`, không lộ secret); tối ưu điểm nghẽn SQLite (`tickMedication` 3,53ms → 0,31ms); đánh giá AI & rủi ro (Ch.9–10); xuất [BaoCao_BaoMat_HieuNang_T13.md](docs/BaoCao_BaoMat_HieuNang_T13.md) | `202413994`, `202414408` | 0 lỗ hổng `npm audit`; có số liệu hiệu năng & đánh giá AI trong `docs/BaoCao_BaoMat_HieuNang_T13.md` | ✅ |
-| 14 | Review chéo & hoàn thiện | Đóng băng code trên nhánh `main` (gồm Android Capacitor, chọn đơn vị thuốc, HbA1c `4,0–6,2%`); bổ sung 12 ảnh chụp giao diện & [HDSD An Tâm V1.0.pdf](docs/HDSD%20An%20T%C3%A2m%20V1.0.pdf); hoàn thiện E2E QA (`TC1`–`TC9`); review chéo 1 nhóm khác & quay video demo 3–5 phút | `202414357`, `202414408`, `202413994` | Code freeze (`96/96` test đạt, E2E pass); có ảnh chụp giao diện, HDSD v1.0, review chéo & video demo 3–5 phút | 🚧 |
-| 15 | Nghiệm thu & bảo vệ | Nộp bản cuối (tag `v1.0`); hoàn thiện báo cáo kỹ thuật, slide bảo vệ và bảng Đã làm/Chưa làm; tổng duyệt demo | `202413994`, `202414357`, `202414408` | Bản `v1.0` + README cuối + video + slide; sẵn sàng bảo vệ | ⬜ |
+| 11 | Chốt MVP & nền tảng chất lượng | Đóng băng phạm vi MVP; sửa lỗi chặn luồng chính; hoàn thiện `README.md` 6 mục; thiết lập GitHub Actions CI/test cơ bản (Ch.7); lập backlog Tuần 12–15 trên Issue/Project board | `173820_n01_tv1..3` | MVP chạy theo README; CI xanh; backlog T12–15 có người phụ trách | ✅ |
+| 12 | Kiểm thử & tích hợp | Hoàn thiện unit/integration test cho luồng chính (58 backend + 33 frontend, mở rộng thành 96/96 ở T14); kiểm thử E2E; chạy thử README trên máy sạch; hoàn thiện Audit Trail/logging (Ch.11); xuất [Test_Report_v1.md](../report/Test_Report_v1.md) | `173820_n01_tv1..3` | `npm test` chạy 1 lệnh pass 100% (95,07% BE / 86,94% FE coverage); có `report/Test_Report_v1.md`; luồng chính không lỗi nghiêm trọng | ✅ |
+| 13 | Bảo mật, hiệu năng & đánh giá AI | Rà soát bảo mật (RBAC, input validation, rate limit, vá CVE `ws`, không lộ secret); tối ưu điểm nghẽn SQLite (`tickMedication` 3,53ms → 0,31ms); đánh giá AI & rủi ro (Ch.9–10); xuất [BaoCao_BaoMat_HieuNang_T13.md](../report/BaoCao_BaoMat_HieuNang_T13.md) | `173820_n01_tv1`, `173820_n01_tv3` | 0 lỗ hổng `npm audit`; có số liệu hiệu năng & đánh giá AI trong `report/BaoCao_BaoMat_HieuNang_T13.md` | ✅ |
+| 14 | Review chéo & hoàn thiện | Đóng băng code trên nhánh `main` (gồm Android Capacitor, chọn đơn vị thuốc, HbA1c `4,0–6,2%`); bổ sung 12 ảnh chụp giao diện & [HDSD An Tâm V1.0.pdf](../report/HDSD%20An%20T%C3%A2m%20V1.0.pdf); hoàn thiện E2E QA (`TC1`–`TC9`); review chéo Nhóm N05 ([ReviewCheo_N05.md](../report/ReviewCheo_N05.md)) | `173820_n01_tv1..3` | Code freeze (`96/96` test đạt, E2E pass); có ảnh chụp giao diện, HDSD v1.0 & `ReviewCheo_N05.md` | ✅ |
+| 15 | Nghiệm thu & bảo vệ | Chốt bản cuối `v1.0`; hoàn thiện khảo sát MVP (`n = 6`, [Survey_MVP_Results.md](../report/Survey_MVP_Results.md)), [AI_USAGE.md](../AI_USAGE.md), [ERD_and_Data_Dictionary.md](docs/ERD_and_Data_Dictionary.md), [DECISIONS.md](docs/DECISIONS.md), [CONTRIBUTIONS.md](../CONTRIBUTIONS.md), video demo 3–5 phút, [Báo cáo cuối kỳ](../report/N01-Report.docx) & [Slide bảo vệ](../slides/N01-Slide.pptx) | `173820_n01_tv1..3` | Bản `v1.0` + README cuối + video demo + báo cáo & slide ẩn danh + `validate_submission.py` PASS; sẵn sàng bảo vệ | ✅ |
 
 
 ## 6. Nhóm & tuân thủ
 
 - **Mã nhóm:** `173820_n01` (`CS-5` — `dai_thao_duong`)
-- **Thành viên:**
-  - `202413994` — Trưởng nhóm, Backend
-  - `202414357` — Frontend, UX/UI
-  - `202414408` — Business Analysis (BA)
+- **Thành viên (mã ẩn danh khớp `submission.json`; bảng đối chiếu Họ tên – MSSV nộp riêng trên MS Teams):**
+  - **`173820_n01_tv1`** — Trưởng nhóm, Backend & Hạ tầng
+  - **`173820_n01_tv2`** — Frontend, UX/UI & Mobile
+  - **`173820_n01_tv3`** — Business Analysis (BA), QA & Tài liệu
 - ✅ **Zero PII/PHI:** Toàn bộ dữ liệu tài khoản, hồ sơ bệnh nhân, đơn thuốc và lịch sử uống thuốc trong dự án đều là dữ liệu synthetic/mô phỏng, không sử dụng thông tin bệnh nhân thật.
-- **Công cụ AI đã dùng & phạm vi:** Sử dụng **Gemini 4 Neon** và **GPT 6 - Astra** với phạm vi hỗ trợ viết mã nguồn, sinh bộ kiểm thử tự động và rà soát lỗi; toàn bộ kết quả được nhóm kiểm tra, chạy kiểm thử xác minh và chịu trách nhiệm.
+- **Công cụ AI đã dùng & phạm vi:** Sử dụng **Gemini 4 Neon** và **GPT 6 - Astra** với phạm vi hỗ trợ viết mã nguồn, sinh bộ kiểm thử tự động và rà soát lỗi; toàn bộ kết quả được nhóm kiểm tra, chạy kiểm thử xác minh và chịu trách nhiệm (chi tiết xem [AI_USAGE.md](../AI_USAGE.md)).
 - **Dữ liệu lớn (>10MB):** Không có (tệp dữ liệu danh mục thuốc `backend/src/drugs.json` dung lượng ~6,0 MB, nằm trong giới hạn cho phép).
 
 ---
 
-*Tham chiếu thêm: [Hướng dẫn sử dụng chi tiết](docs/HUONG_DAN_SU_DUNG.md) · [Kiểm thử tự động](VERIFICATION.md)*
+*Tham chiếu thêm: [Báo cáo cuối kỳ](../report/N01-Report.docx) · [Slide bảo vệ](../slides/N01-Slide.pptx) · [Khai báo sử dụng AI](../AI_USAGE.md) · [ERD & Data Dictionary](docs/ERD_and_Data_Dictionary.md) · [Quyết định kiến trúc](docs/DECISIONS.md) · [Phân công & Đóng góp](../CONTRIBUTIONS.md) · [Khảo sát MVP](../report/Survey_MVP_Results.md) ([CSV](../report/survey_mvp_responses_anonymized.csv)) · [Review chéo N05](../report/ReviewCheo_N05.md) · [Hướng dẫn sử dụng](../report/HDSD%20An%20T%C3%A2m%20V1.0.pdf) · [Kiểm thử tự động](VERIFICATION.md)*

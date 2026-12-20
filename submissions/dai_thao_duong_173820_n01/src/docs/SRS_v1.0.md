@@ -1,8 +1,8 @@
 # SRS v1.0 — Nội dung trích từ báo cáo tuần 6
 
-Nguồn: `KTPMUD/output/N01-01_Phùng Tuấn Tài_20_Trần Đức Trí_65_Trần Nguyễn Phúc Bình_Tuần 6.docx`. Ngày chuyển định dạng: 20/10/2026.
+Nguồn: bản báo cáo phân tích đầu kỳ Tuần 6 (đã ẩn danh; bản báo cáo cuối kỳ hoàn chỉnh xem [N01-Report.docx](../../report/N01-Report.docx)). Ngày chuyển định dạng: 20/10/2026.
 
-**Đây là bản chuyển các bảng đặc tả và ràng buộc có sẵn sang Markdown, không bổ sung yêu cầu hoặc tự hoàn thiện phần còn thiếu.** Nội dung là đặc tả trong báo cáo, chưa đồng nghĩa với chức năng đã triển khai. Hiện trạng ứng dụng xem [README](../README.md); nguồn từng tệp xem [SOURCES.md](SOURCES.md).
+**Đây là bản chuyển các bảng đặc tả và ràng buộc có sẵn sang Markdown, không bổ sung yêu cầu hoặc tự hoàn thiện phần còn thiếu.** Nội dung là đặc tả trong báo cáo, chưa đồng nghĩa với chức năng đã triển khai. Hiện trạng ứng dụng xem [README](../README.md); nguồn từng tệp xem [source-manifest.json](source-manifest.json).
 
 Báo cáo có 4 mục tiêu BIZ, 17 US, danh sách 13 UC, 20 FR, 11 NFR và 7 BR. Các mục chi tiết UC dưới đây chỉ gồm những bảng đã có trong báo cáo, không tự soạn thêm bảng cho các UC còn lại.
 
